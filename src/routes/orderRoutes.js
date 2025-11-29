@@ -1,28 +1,26 @@
-// src/routes/orderRoutes.js
-
 const express = require('express');
 const router = express.Router();
-// Importa o Controller que você acabou de criar
-const orderController = require('../controllers/OrderController'); 
+const OrderController = require('../controllers/OrderController');
 
-// Rotas OBRIGATÓRIAS:
+const authMiddleware = require('../middlewares/authMiddleware');
 
-// 1. Criar um novo pedido (POST /order)
-// URL: http://localhost:3000/order
-router.post('/', orderController.createOrder); 
+router.use(authMiddleware);
 
-// 2. OPCIONAL: Listar todos os pedidos (GET /order/list)
-router.get('/list', orderController.listOrders); 
+// --- ROTAS (Protegidas) ---
 
-// 3. Obter os dados do pedido (GET /order/:orderId)
-// URL: http://localhost:3000/order/v10089016vdb
-router.get('/:orderId', orderController.getOrderById);
+// Criar Pedido
+router.post('/', OrderController.createOrder);
 
-// 4. OPCIONAL: Atualizar o pedido (PUT /order/:orderId)
-router.put('/:orderId', orderController.updateOrder); 
+// Listar Todos os Pedidos
+router.get('/list', OrderController.listOrders);
 
-// 5. OPCIONAL: Deletar o pedido (DELETE /order/:orderId)
-router.delete('/:orderId', orderController.deleteOrder);
+// Consulta Pedido
+router.get('/:orderId', OrderController.getOrderById);
 
-// Exporta o roteador para ser usado pelo server.js
+// Alteração no Pedido
+router.put('/:orderId', OrderController.updateOrder);
+
+// Deelatar Pedido
+router.delete('/:orderId', OrderController.deleteOrder);
+
 module.exports = router;

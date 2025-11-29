@@ -69,7 +69,7 @@ exports.listOrders = async (req, res) => {
     try {
         const orders = await Order.find();
 
-        // NOVO CÓDIGO: Verifica se o array está vazio
+        // Verifica se o array está vazio
         if (orders.length === 0) {
             // Retorna 200 OK, mas com a mensagem personalizada
             return res.status(200).json({
